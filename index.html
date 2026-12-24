@@ -29,6 +29,13 @@
   <link rel="stylesheet" href="theme.css" />
   <link rel="stylesheet" href="components.css" />
   <link rel="stylesheet" href="cursor.css">
+<style>
+@media (min-width:901px) and (max-width:1200px) {
+  #main-nav:has(a[href="artigos/"]) { gap:clamp(8px,calc(6vw - 46px),24px);white-space:nowrap }
+  #main-nav:has(a[href="artigos/"]) a { font-size:13px }
+  .topbar:has(a[href="artigos/"]) .brand-name { display:none }
+}
+</style>
 </head>
 
 <body class="preloading">
@@ -71,5 +78,7 @@
 <script src="hero-flow.js"></script>
 <script src="project-gallery.js"></script>
 <script src="i18n.js"></script>
+<script src="artigos/publicados.js"></script>
+<script src="artigos/artigos.js"></script>
 </body>
 </html>
