@@ -18,7 +18,7 @@
     };
   }
   function show(post, full) {
-    if (post.titulo === sample.titulo) post.capa = 'exemplo.svg?v=3';
+    if (post.titulo === sample.titulo) post.capa = 'exemplo.svg?v=4';
     window.renderPreview(post, full);
   }
   show(read(),false);
