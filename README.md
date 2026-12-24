@@ -88,6 +88,9 @@ O projeto mantém um front-end público simples e leve, sem frameworks, e adicio
 ### Estrutura do repositório
 
 - `index.html` — estrutura e conteúdo-base da home, incluindo a seção de certificações em destaque.
+- `artigos/` — lista de artigos, catálogo público em `publicados.json` e páginas por idioma em `p/`.
+- `topo.js` e `topo.css` — botão de retorno ao topo nas páginas públicas.
+- `sitemap.xml` e `robots.txt` — mapa do site e orientações para mecanismos de busca.
 - `certificacoes.html` — página dedicada ao catálogo completo de certificações.
 - `certificacoes.css` — estilos, responsividade, filtros, cards e modal da página de certificações.
 - `certificacoes.js` — carregamento do catálogo, filtros, ordenação, resumo, tema, cursor e visualização ampliada dos certificados.
@@ -113,6 +116,14 @@ Para aumentar a resiliência do site, o carregamento segue uma sequência de fal
 **GitHub → cache local → fallback estático**
 
 Assim, quando a consulta à API não está disponível, o site tenta utilizar uma versão local previamente válida e, em último caso, recorre aos cards estáticos presentes no próprio HTML.
+
+### Artigos
+
+A [página de artigos](https://lucasdemrodrigues.github.io/artigos/) exibe as publicações mais recentes primeiro. O menu da home mostra o link quando há pelo menos um artigo publicado. Cada texto tem categoria, data, tempo estimado de leitura, perfil do autor e opções para copiar o link ou compartilhar no LinkedIn.
+
+O Workspace permite criar, revisar, publicar, editar e excluir artigos. As traduções em inglês e espanhol são opcionais. Quando uma tradução não está disponível, o leitor vê o original em português. Os rascunhos ficam no navegador. As exportações em Excel e JSON incluem apenas publicações e suas traduções.
+
+A publicação atualiza o catálogo, o mapa do site e o HTML de cada versão do artigo. Cada idioma tem endereço próprio, links entre traduções, dados estruturados e metadados para prévias nas redes sociais. Os links antigos com `?artigo=` continuam funcionando.
 
 ### Principais funcionalidades
 
@@ -178,6 +189,19 @@ O Workspace dispõe ainda de **integração por voz com Amazon Alexa**, utilizan
 ## 📊 Mensuração com GA4
 
 O portfólio utiliza Google Analytics 4 para acompanhar aquisição (origem dos acessos), engajamento e sinais de intenção profissional. A instrumentação personalizada fica centralizada em `analytics.js` e complementa os eventos automáticos fornecidos pela medição otimizada do GA4.
+
+### Leitura e compartilhamento de artigos
+
+Em **Páginas e telas**, o filtro de caminho `/artigos/p/` permite comparar visualizações, usuários e tempo médio de engajamento das páginas de leitura. Em **Explorar**, combine o caminho da página e o nome do evento com a contagem de eventos e o total de usuários. Os eventos abaixo também enviam `article_slug` e `article_language` para análise por artigo e idioma.
+
+| Evento | Ação registrada |
+| --- | --- |
+| `article_portfolio_click` | Clique no portfólio pela apresentação do autor |
+| `article_linkedin_profile_click` | Clique no perfil do autor no LinkedIn |
+| `article_linkedin_share_click` | Clique para abrir o compartilhamento no LinkedIn |
+| `article_link_copy` | Cópia do endereço confirmada pelo navegador |
+
+O clique de compartilhamento mede intenção. A publicação efetiva ocorre no LinkedIn e não é confirmada pelo site.
 
 ### Eventos personalizados
 

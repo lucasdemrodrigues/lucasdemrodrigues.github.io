@@ -117,10 +117,10 @@
         const end=append(box,'div');
         end.className='article-end';
         end.lang=document.documentElement.lang;
-        const signature=append(end,'img');
-        signature.src='../assets/lucas-rodrigues-signature.png';
-        signature.alt='';
-        signature.className='about-signature';
+        const track = name => window.trackEvent?.(name,{
+          article_slug:post.slug, article_language:article.lang.split('-')[0],
+          page_location:permalink,page_title:document.title
+        });
         const author=append(end,'div');
         author.className='article-author';
         const photo=append(author,'img');
@@ -135,21 +135,31 @@
           if(href.startsWith('https:')) {a.target='_blank';a.rel='noopener noreferrer'}
           return a;
         }
-        link(bio,visit,'../');
-        link(bio,'LinkedIn','https://www.linkedin.com/in/lucasdemrodrigues/');
+        link(bio,visit,'../').onclick=()=>track('article_portfolio_click');
+        link(bio,'LinkedIn','https://www.linkedin.com/in/lucasdemrodrigues/').onclick=()=>track('article_linkedin_profile_click');
         const actions=append(end,'div');
         actions.className='article-actions';
-        const button=append(actions,'button',copy);
+        const linkedin=link(actions,share,'https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(permalink));
+        linkedin.textContent=share;
+        linkedin.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" fill-rule="evenodd"/></svg>');
+        linkedin.onclick=()=>track('article_linkedin_share_click');
+        const button=append(actions,'button');
         button.type='button';
-        button.setAttribute('aria-live','polite');
+        button.title=copy;
+        button.setAttribute('aria-label',copy);
+        button.innerHTML='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+        const feedback=append(end,'div');
+        feedback.className='copy-feedback';
+        feedback.setAttribute('role','status');
+        let timer;
         button.onclick=async()=>{
-          try {
-            await navigator.clipboard.writeText(permalink);
-            button.textContent='✓ '+done;
-            setTimeout(()=>button.textContent=copy,2400);
-          } catch { window.prompt(copy,permalink); }
+          try { await navigator.clipboard.writeText(permalink); }
+          catch { window.prompt(copy,permalink); return; }
+          feedback.textContent='✓ '+done;
+          clearTimeout(timer);
+          timer=setTimeout(()=>feedback.textContent='',2400);
+          track('article_link_copy');
         };
-        link(actions,share,'https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(permalink));
       } else {
         const link = append(info, 'span', read);
         link.className = 'text-link button primary';
