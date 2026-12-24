@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+<rect width="800" height="450" fill="#17191d"/>
+<g font-family="monospace" fill="#eee" font-size="20"><text x="58" y="72" letter-spacing="3">DUAS LOJAS / 100 RESPOSTAS CADA</text>
+<text x="54" y="180" font-family="sans-serif" font-size="92" font-weight="bold">NPS 40</text>
+<path fill="#8ce8c2" d="M60 225h340v44H60zM60 290h476v44H60z"/>
+<path fill="#848c9d" d="M400 225h272v44H400z"/>
+<path fill="#ff976d" d="M672 225h68v44h-68zM536 290h204v44H536z"/>
+<text x="60" y="395" fill="#8ce8c2">● Promotores</text><text x="305" y="395" fill="#b2b9c8">● Neutros</text><text x="535" y="395" fill="#ff976d">● Detratores</text></g></svg>

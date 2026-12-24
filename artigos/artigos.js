@@ -19,11 +19,21 @@
     document.querySelector('#main-nav a[href="#contato"]').before(link);
     return;
   }
+  const preview = document.getElementById('draft');
+  if (preview) {
+    window.renderPreview = (post, full) => {
+      main.replaceChildren();
+      render([post], full ? post.slug : null);
+    };
+    return;
+  }
   if (!posts.length) {
     location.replace('../');
     return;
   }
 
+  render(posts, new URLSearchParams(location.search).get('artigo'));
+  function render(posts, slug) {
   let lang = 'pt';
   try {
     lang = language(localStorage.getItem('portfolio-language'));
@@ -31,9 +41,14 @@
   } catch { /* Use defaults when storage is unavailable. */ }
   const [title, portfolio, minutes, read, missing] = labels[lang];
   document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
-  const slug = new URLSearchParams(location.search).get('artigo');
+
   const back = document.getElementById('back');
-  back.href = slug ? './' : '../';
+  back.href = slug ? (preview ? 'previa.html' : './') : '../';
+  back.onclick = preview && slug ? event => {
+    event.preventDefault();
+    window.renderPreview(posts[0], false);
+    window.scrollTo(0,0);
+  } : null;
   back.textContent = '← ' + (slug ? title : portfolio);
 
   function append(parent, tag, value) {
@@ -53,6 +68,14 @@
     article.lang = post.idioma || 'pt-BR';
     const box = slug ? article : append(article, 'a');
     if (!slug) box.href = '?artigo=' + encodeURIComponent(post.slug);
+    if (preview && !slug) {
+      box.href = 'previa.html';
+      box.onclick = event => {
+        event.preventDefault();
+        window.renderPreview(post, true);
+        window.scrollTo(0,0);
+      };
+    }
     if (post.capa) {
       const img = append(box, 'img');
       img.src = post.capa;
@@ -69,5 +92,6 @@
     } else {
       append(box, 'strong', read + ' ↗').lang = document.documentElement.lang;
     }
+  }
   }
 })();

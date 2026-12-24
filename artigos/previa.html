@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Artigos — Lucas Rodrigues</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="artigos.css">
+<style>
+aside{width:min(1180px,90%);margin:24px auto 0;border:1px solid var(--line);border-radius:16px;padding:16px 22px}
+summary,button{cursor:pointer}summary{font-weight:600}
+form{display:grid;gap:14px;margin-top:16px;max-width:760px}
+input,textarea,button{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+[hidden]{display:none}input,textarea{width:100%;display:block;resize:vertical}
+button:hover,button[type=submit]{background:var(--ink);color:var(--bg,#050505)}
+.light{--bg:#fff;color-scheme:light}body:not(.light){color-scheme:dark}
+aside a{text-decoration:underline}aside p,output{font-size:15px}
+main{padding-top:36px} .grid:has(article:only-child){max-width:680px}
+</style></head>
+<body>
+  <header><a href="../" class="logo">LR. <span>Lucas Rodrigues</span></a>
+    <a href="../" id="back">← Portfólio</a></header>
+  <aside>
+  <details id="editor">
+    <summary>Prévia · Editar texto e preparar publicação</summary>
+    <p>O exemplo é ilustrativo. As alterações ficam nesta aba até você recarregar ou fechar a página. Guarde seu texto antes de sair.</p>
+    <form id="draft" onsubmit="return false">
+      <label>Título<input required id="titulo"></label>
+      <label>Categoria<input required id="categoria"></label>
+      <label>Data<input required id="data" type="date"></label>
+      <label>Resumo<textarea required rows="2" id="resumo"></textarea></label>
+      <label>Texto (separe os parágrafos com uma linha em branco)<textarea required rows="8" id="texto"></textarea></label>
+      <button type="submit">Visualizar artigo</button>
+      <button id="copy" type="button">Copiar para publicar no GitHub</button>
+      <output id="status" aria-live="polite"></output>
+      <textarea hidden readonly id="snippet" aria-label="Código para copiar" rows="5"></textarea>
+      <p>Para publicar, <a target="_blank" rel="noopener" href="https://github.com/lucasdemrodrigues/lucasdemrodrigues.github.io/edit/main/artigos/publicados.js">abra publicados.js no GitHub ↗</a>, cole o trecho no fim do arquivo e confirme em <b>Commit changes</b>. A capa de exemplo fica apenas na prévia.</p>
+    </form>
+  </details>
+</aside>
+<main id="articles"></main>
+  <noscript>Ative o JavaScript para ler os artigos.</noscript>
+  <script src="publicados.js"></script>
+  <script src="artigos.js?v=2"></script>
+  <script src="previa.js"></script>
+</body>
+</html>
