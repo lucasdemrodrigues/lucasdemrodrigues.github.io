@@ -8,7 +8,11 @@
     posts = await response.json();
     if (!Array.isArray(posts)) throw new Error();
   } catch {
-    if (main) main.textContent = 'Não foi possível carregar os artigos. Atualize a página para tentar de novo.';
+    const showError = () => {
+      if(main) main.textContent = ({en:'Unable to load articles. Refresh the page to try again.',es:'No se pudieron cargar los artículos. Actualiza la página para volver a intentarlo.'})[document.documentElement.lang.split('-')[0]] || 'Não foi possível carregar os artigos. Atualize a página para tentar de novo.';
+    };
+    showError();
+    document.addEventListener('portfolio:languagechange', showError);
     return;
   }
   const labels = {
@@ -57,6 +61,12 @@
       parent.append(el);
       return el;
     }
+    posts = posts.map(p => {
+      const translation = p.traducoes?.[lang];
+      if (!translation) return p;
+      const capa = p.capa === 'exemplo.svg?v=4' ? 'exemplo-' + lang + '.svg?v=4' : p.capa;
+      return {...p,...translation,idioma:lang,capa,alt:translation.alt || p.alt};
+    });
     const selected = slug ? posts.filter(p => p.slug === slug)
       : [...posts].sort((a,b) => b.data.localeCompare(a.data));
     document.title = (slug ? selected[0]?.titulo || missing : title) + ' — Lucas Rodrigues';

@@ -11,6 +11,30 @@
       "Antes de propor uma ação para as duas lojas, eu abriria os comentários dos detratores e separaria as respostas por etapa da compra. Será que a insatisfação se concentra na entrega, no atendimento ou na troca?"
     ],
     "capa": "exemplo.svg?v=4",
-    "alt": "Duas lojas com NPS 40. A primeira tem 50 promotores, 40 neutros e 10 detratores. A segunda tem 70 promotores e 30 detratores."
+    "alt": "Duas lojas com NPS 40. A primeira tem 50 promotores, 40 neutros e 10 detratores. A segunda tem 70 promotores e 30 detratores.",
+    "traducoes": {
+      "en": {
+        "titulo": "What can’t NPS tell us on its own?",
+        "categoria": "Customer experience",
+        "resumo": "Two teams end the month with an NPS of 40. One has three times as many detractors as the other. How is that possible?",
+        "alt": "Both stores have an NPS of 40. The first has 50 promoters, 40 passives and 10 detractors. The second has 70 promoters and 30 detractors.",
+        "paragrafos": [
+          "Imagine two stores with 100 survey responses each. The first has 50 promoters, 40 passives and 10 detractors. The second has 70 promoters, no passives and 30 detractors.",
+          "To calculate NPS, subtract the percentage of detractors from the percentage of promoters. Both stores score 40, but customer opinions are much more polarized at the second store.",
+          "Before recommending a course of action for both stores, I’d read the detractors’ comments and group the responses by stage of the purchase process. Are most complaints about delivery, customer service or exchanges?"
+        ]
+      },
+      "es": {
+        "titulo": "¿Qué no nos dice el NPS por sí solo?",
+        "categoria": "Experiencia del cliente",
+        "resumo": "Dos equipos cierran el mes con un NPS de 40. Uno tiene el triple de detractores que el otro. ¿Cómo es posible?",
+        "alt": "Ambas tiendas tienen un NPS de 40. La primera tiene 50 promotores, 40 pasivos y 10 detractores. La segunda tiene 70 promotores y 30 detractores.",
+        "paragrafos": [
+          "Imagina dos tiendas con 100 respuestas cada una. En la primera hay 50 promotores, 40 pasivos y 10 detractores. En la segunda hay 70 promotores, ningún pasivo y 30 detractores.",
+          "Para calcular el NPS, se resta el porcentaje de detractores del porcentaje de promotores. Ambas tiendas obtienen 40 puntos, pero en la segunda las opiniones están mucho más divididas.",
+          "Antes de proponer una medida para ambas tiendas, leería los comentarios de los detractores y agruparía las respuestas por etapa del proceso de compra. ¿Se concentran las quejas en la entrega, en la atención al cliente o en los cambios de productos?"
+        ]
+      }
+    }
   }
 ]

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+<rect width="800" height="450" fill="#0b1c1c"/>
+<g font-family="monospace" fill="#eee" font-size="24"><text x="58" y="72" letter-spacing="2" fill="#9ac7bd">TWO STORES / 100 RESPONSES EACH</text>
+<text x="54" y="180" font-family="Arial,sans-serif" letter-spacing="-5" font-size="92" font-weight="bold">NPS <tspan fill="#76e5bf">40</tspan></text>
+<path fill="#76e5bf" d="M60 225h340v44H60zM60 290h476v44H60z"/>
+<path fill="#a7b6e9" d="M400 225h272v44H400z"/>
+<path fill="#ff9778" d="M672 225h68v44h-68zM536 290h204v44H536z"/>
+<g text-anchor="middle" fill="#111" font-weight="bold">
+<text x="230" y="255">50</text><text x="536" y="255">40</text><text x="706" y="255">10</text>
+<text x="298" y="320">70</text><text x="638" y="320">30</text></g>
+<circle cx="68" cy="388" r="8" fill="#76e5bf"/><text x="88" y="395">Promoters</text>
+<circle cx="313" cy="388" r="8" fill="#a7b6e9"/><text x="333" y="395">Passives</text>
+<circle cx="543" cy="388" r="8" fill="#ff9778"/><text x="563" y="395">Detractors</text></g></svg>
