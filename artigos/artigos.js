@@ -124,7 +124,7 @@
         const author=append(end,'div');
         author.className='article-author';
         const photo=append(author,'img');
-        photo.src='../assets/lucas-rodrigues.webp';
+        photo.src='autor.webp';
         photo.alt='';
         const bio=append(author,'div');
         append(bio,'strong','Lucas Rodrigues');
