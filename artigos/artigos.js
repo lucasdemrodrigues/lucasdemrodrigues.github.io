@@ -99,7 +99,7 @@
         for (const paragraph of post.paragrafos) append(box, 'p', paragraph);
       } else {
         const link = append(info, 'span', read);
-        link.className = 'text-link';
+        link.className = 'text-link button primary';
         link.lang = document.documentElement.lang;
         append(link, 'b', '↗');
       }
