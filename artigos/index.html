@@ -13,25 +13,35 @@
   <link rel="stylesheet" href="../theme.css">
   <link rel="stylesheet" href="../components.css">
   <link rel="stylesheet" href="../cursor.css">
-  <link rel="stylesheet" href="artigos.css?v=6">
+  <link rel="stylesheet" href="artigos.css?v=7">
 </head>
 <body>
 <div class="cursor-glow" aria-hidden="true"></div>
-<header class="topbar"><a class="brand" href="../#inicio"><span class="brand-mark">LR<span>.</span></span><span class="brand-name">Lucas Rodrigues</span></a><button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button><nav id="main-nav"><a href="../#sobre">Sobre</a><a href="../#trajetoria">Trajetória</a><a href="../#projetos">Projetos</a><a href="../#certificacoes">Certificações</a><a id="articles-nav" class="is-active" aria-current="page" href="./">Artigos</a><a href="../#contato">Contato</a><a class="workspace-nav-link" href="https://lucas-workspace.lucasdemrodrigues.workers.dev"><span class="workspace-nav-lock" aria-hidden="true">🔒</span><span>Workspace</span></a></nav></header>
+<header class="cert-topbar">
+    <a class="cert-brand" href="../" aria-label="Voltar ao portfólio de Lucas Rodrigues">
+      <span>LR<span>.</span></span>
+      <strong>Lucas Rodrigues</strong>
+    </a>
+    <div class="cert-topbar-actions">
+      <a class="cert-back" href="../" id="back">← Portfólio</a>
+      <div class="cert-language-switch" role="group" aria-label="Language / Idioma">
+        <button type="button" data-lang="pt" aria-label="Português" title="Português">PT</button><i aria-hidden="true">·</i>
+        <button type="button" data-lang="en" aria-label="English" title="English">EN</button><i aria-hidden="true">·</i>
+        <button type="button" data-lang="es" aria-label="Español" title="Español">ES</button>
+      </div>
+      <button class="cert-theme" type="button" aria-label="Ativar modo claro" title="Modo claro">☀</button>
+    </div>
+  </header>
 <div class="section journal">
-  <div class="journal-tools">
-    <a id="back" href="../">← Portfólio</a>
-    
-  </div>
   <main id="articles"></main>
   <noscript>Ative o JavaScript para ler os artigos.</noscript>
 </div>
 <footer><span>© <span id="year"></span> Lucas Rodrigues</span><span>São Paulo, Brasil</span></footer>
 
 <script src="../cursor.js"></script>
-<script src="../core.js"></script>
-<script src="../i18n.js?v=3"></script>
-<script src="artigos.js?v=7"></script>
+<script src="../internal-hat.js"></script>
+<script src="cabecalho.js"></script>
+<script src="artigos.js?v=8"></script>
 <script src="../analytics.js"></script>
 </body>
 </html>

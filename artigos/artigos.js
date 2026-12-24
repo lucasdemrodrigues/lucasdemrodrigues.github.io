@@ -29,7 +29,6 @@
     document.querySelector('#main-nav a[href="#contato"]').before(link);
     return;
   }
-  const nav = document.getElementById('articles-nav');
   const currentPosts = posts;
   const currentSlug = new URLSearchParams(location.search).get('artigo');
   function refresh() {
@@ -45,7 +44,6 @@
 
   function render(posts, slug) {
     const lang = language(document.documentElement.lang.split('-')[0]);
-    nav.textContent = labels[lang][0];
     const [title, portfolio, minutes, read, missing] = labels[lang];
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
   
