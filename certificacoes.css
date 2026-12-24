@@ -209,11 +209,17 @@ html.custom-cursor .cert-modal *{cursor:none!important}
 }
 body.light-mode .cert-hero{
   background:
-    radial-gradient(circle at 72% 12%,rgba(18,155,0,.04),transparent 30%),
+    radial-gradient(ellipse min(520px,85vw) 310px at 76% 36px,rgba(74,197,34,.24),rgba(112,201,70,.115) 45%,transparent 100%),
     linear-gradient(180deg,rgba(0,0,0,.012),transparent 78%)
 }
 body.light-mode .cert-hero::after{
-  background:radial-gradient(circle,rgba(18,155,0,.065) 0,rgba(0,0,0,.018) 30%,transparent 68%)
+  inset:0;
+  width:auto;
+  height:auto;
+  border-radius:0;
+  filter:none;
+  background:radial-gradient(circle,rgba(34,106,17,.22) .75px,transparent 1px) 0 0/5px 5px;
+  mask-image:radial-gradient(ellipse min(460px,80vw) 265px at 76% 36px,#000,transparent 100%)
 }
 
 
