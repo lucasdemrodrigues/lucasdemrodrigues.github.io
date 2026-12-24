@@ -1,6 +1,16 @@
-(() => {
-  const posts = window.artigosPublicados || [];
+(async () => {
+  const url = new URL('publicados.json', document.currentScript.src);
+  let posts;
   const main = document.getElementById('articles');
+  try {
+    const response = await fetch(url, { cache: 'no-cache' });
+    if (!response.ok) throw new Error();
+    posts = await response.json();
+    if (!Array.isArray(posts)) throw new Error();
+  } catch {
+    if (main) main.textContent = 'Não foi possível carregar os artigos. Atualize a página para tentar de novo.';
+    return;
+  }
   const labels = {
     pt: ['Artigos', 'Portfólio', 'min de leitura', 'Ler artigo', 'Artigo não encontrado'],
     en: ['Articles', 'Portfolio', 'min read', 'Read article', 'Article not found'],
@@ -19,29 +29,14 @@
     document.querySelector('#main-nav a[href="#contato"]').before(link);
     return;
   }
-  const preview = document.getElementById('draft');
   const nav = document.getElementById('articles-nav');
-  let currentPosts = posts;
-  let currentSlug = new URLSearchParams(location.search).get('artigo');
+  const currentPosts = posts;
+  const currentSlug = new URLSearchParams(location.search).get('artigo');
   function refresh() {
     main.replaceChildren();
     render(currentPosts, currentSlug);
   }
   document.addEventListener('portfolio:languagechange', refresh);
-  if (preview) {
-    window.renderPreview = (post, full) => {
-      currentPosts = [post];
-      currentSlug = full ? post.slug : null;
-      refresh();
-    };
-    nav.onclick = event => {
-      event.preventDefault();
-      currentSlug = null;
-      refresh();
-      window.scrollTo(0,0);
-    };
-    return;
-  }
   if (!posts.length) {
     location.replace('../');
     return;
@@ -55,12 +50,7 @@
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
   
     const back = document.getElementById('back');
-    back.href = slug ? (preview ? 'previa.html' : './') : '../';
-    back.onclick = preview && slug ? event => {
-      event.preventDefault();
-      window.renderPreview(posts[0], false);
-      window.scrollTo(0,0);
-    } : null;
+    back.href = slug ? './' : '../';
     back.textContent = '← ' + (slug ? title : portfolio);
   
     function append(parent, tag, value) {
@@ -85,14 +75,6 @@
       const box = slug ? article : append(article, 'a');
       if (!slug) box.className = 'project-feature' + (post.capa ? '' : ' no-cover');
       if (!slug) box.href = '?artigo=' + encodeURIComponent(post.slug);
-      if (preview && !slug) {
-        box.href = 'previa.html';
-        box.onclick = event => {
-          event.preventDefault();
-          window.renderPreview(post, true);
-          window.scrollTo(0,0);
-        };
-      }
       function cover() {
         const figure = append(box, 'div');
         figure.className = slug ? 'reading-cover' : 'project-visual';

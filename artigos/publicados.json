@@ -1,0 +1,16 @@
+[
+  {
+    "slug": "o-que-o-nps-nao-consegue-revelar-sozinho",
+    "titulo": "O que o NPS não consegue revelar sozinho?",
+    "categoria": "Experiência do cliente",
+    "data": "2026-12-24",
+    "resumo": "Duas equipes encerram o mês com NPS 40. Uma delas tem o triplo de detratores. Como isso é possível?",
+    "paragrafos": [
+      "Imagine duas lojas com 100 respostas cada. Na primeira, 50 clientes são promotores, 40 são neutros e 10 são detratores. Na segunda, são 70 promotores, nenhum neutro e 30 detratores.",
+      "O NPS subtrai o percentual de detratores do percentual de promotores. As duas contas chegam a 40, mas a segunda loja divide muito mais as opiniões.",
+      "Antes de propor uma ação para as duas lojas, eu abriria os comentários dos detratores e separaria as respostas por etapa da compra. Será que a insatisfação se concentra na entrega, no atendimento ou na troca?"
+    ],
+    "capa": "exemplo.svg?v=4",
+    "alt": "Duas lojas com NPS 40. A primeira tem 50 promotores, 40 neutros e 10 detratores. A segunda tem 70 promotores e 30 detratores."
+  }
+]
