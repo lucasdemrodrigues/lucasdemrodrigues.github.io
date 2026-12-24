@@ -54,7 +54,13 @@
 .journal {--dot:#39ff14;--secondary:#bbb}
 .light-mode .journal {--dot:#129b00;--secondary:#555}
 
-.journal .section-head {margin-bottom:28px;padding-bottom:16px}
+.journal:has(.journal-title) {width:min(var(--max),calc(100% - 48px));padding:104px 0 72px}
+.journal-title {margin-bottom:28px}
+.journal-title h1 {margin:0;font:600 clamp(48px,7vw,82px)/.96 "Space Grotesk",sans-serif;letter-spacing:-.035em;max-width:900px}
+@media(max-width:620px){
+  .journal:has(.journal-title) {width:calc(100% - 32px);padding:68px 0 42px}
+  .journal-title {margin-bottom:18px}
+}
 
 .journal .project-feature {grid-template-columns:36% minmax(0,1fr);transition:border-color .25s}
 .journal .project-feature:is(:hover,:focus-visible) {border-color:color-mix(in srgb,var(--dot) 32%,transparent)}
@@ -76,7 +82,7 @@
 .reading-head p {font-size:clamp(17px,1.7vw,20px);line-height:1.5;margin:18px 0 28px}
 .reading-cover img {display:block;width:100%;border-radius:18px;max-width:620px;margin:0 auto 32px}
 .reader article>p {max-width:680px;margin:0 auto 1.35em;font-size:clamp(17px,1.6vw,20px);line-height:1.8}
-.light-mode .journal .section-head {border-color:#0003}
+
 .light-mode .journal :is(.project-meta,.project-info p,.reading-head p) {color:#555}
 @media(max-width:900px){
   .journal {padding-top:36px}

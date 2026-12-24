@@ -62,8 +62,8 @@
     document.title = (slug ? selected[0]?.titulo || missing : title) + ' — Lucas Rodrigues';
     if (!slug || !selected.length) {
       const head = append(main, 'div');
-      head.className = 'section-head';
-      append(head, 'h1', slug ? missing : title.toUpperCase()).className = 'section-kicker';
+      head.className = 'journal-title';
+      append(head, 'h1', slug ? missing : title);
     }
     const container = append(main, 'div');
     container.className = slug ? 'reader' : 'feed';
