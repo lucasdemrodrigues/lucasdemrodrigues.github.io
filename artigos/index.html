@@ -8,15 +8,31 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="artigos.css">
+  <meta name="theme-color" content="#050505">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../components.css">
+  <link rel="stylesheet" href="../cursor.css">
+  <link rel="stylesheet" href="artigos.css?v=3">
 </head>
 <body>
-  <header><a href="../" class="logo">LR. <span>Lucas Rodrigues</span></a>
-    <a href="../" id="back">← Portfólio</a></header>
+<div class="cursor-glow" aria-hidden="true"></div>
+<header class="topbar"><a class="brand" href="../#inicio"><span class="brand-mark">LR<span>.</span></span><span class="brand-name">Lucas Rodrigues</span></a><button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button><nav id="main-nav"><a href="../#sobre">Sobre</a><a href="../#trajetoria">Trajetória</a><a href="../#projetos">Projetos</a><a href="../#certificacoes">Certificações</a><a id="articles-nav" class="is-active" aria-current="page" href="./">Artigos</a><a href="../#contato">Contato</a><a class="workspace-nav-link" href="https://lucas-workspace.lucasdemrodrigues.workers.dev"><span class="workspace-nav-lock" aria-hidden="true">🔒</span><span>Workspace</span></a></nav></header>
+<div class="section journal">
+  <div class="journal-tools">
+    <a id="back" href="../">← Portfólio</a>
+    
+  </div>
   <main id="articles"></main>
   <noscript>Ative o JavaScript para ler os artigos.</noscript>
-  <script src="publicados.js"></script>
-  <script src="artigos.js"></script>
-  <script src="../analytics.js"></script>
+</div>
+<footer><span>© <span id="year"></span> Lucas Rodrigues</span><span>São Paulo, Brasil</span></footer>
+
+<script src="../cursor.js"></script>
+<script src="../core.js"></script>
+<script src="../i18n.js?v=3"></script>
+<script src="publicados.js"></script>
+<script src="artigos.js?v=3"></script>
+<script src="../analytics.js"></script>
 </body>
 </html>

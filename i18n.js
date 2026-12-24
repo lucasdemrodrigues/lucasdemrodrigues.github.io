@@ -430,7 +430,7 @@
 
   const apply=l=>{
     lang=supported.includes(l)?l:'pt';localStorage.setItem(KEY,lang);const c=t[lang];document.documentElement.lang=c.html;document.title=c.title;q('meta[name="description"]')?.setAttribute('content',c.desc);
-    ['#sobre','#trajetoria','#projetos','#certificacoes','#contato'].forEach((href,i)=>text(`#main-nav a[href="${href}"]`,c.nav[i]));
+    ['#sobre','#trajetoria','#projetos','#certificacoes','#contato'].forEach((href,i)=>text(`#main-nav a[href$="${href}"]`,c.nav[i]));
     const workspaceText=q('.workspace-nav-link span:last-child');if(workspaceText)workspaceText.textContent=c.nav[5]||'Workspace';
     const eb=q('.eyebrow');if(eb){eb.textContent=c.eyebrow;const d=document.createElement('span');d.className='status-dot';eb.prepend(d)}
     text('.hero-tagline',c.tagline);lead(q('.hero-actions .button.primary'),c.actions[0]);lead(q('.hero-actions .button.ghost'),c.actions[1]);

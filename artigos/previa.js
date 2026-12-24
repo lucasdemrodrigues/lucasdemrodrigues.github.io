@@ -18,7 +18,7 @@
     };
   }
   function show(post, full) {
-    if (post.titulo === sample.titulo) post.capa = 'exemplo.svg';
+    if (post.titulo === sample.titulo) post.capa = 'exemplo.svg?v=3';
     window.renderPreview(post, full);
   }
   show(read(),false);
@@ -29,7 +29,7 @@
   };
   form.onsubmit = event => {
     event.preventDefault();
-    el('editor').open = false;
+    el('editor').close();
     show(read(),true);
     window.scrollTo(0,0);
   };

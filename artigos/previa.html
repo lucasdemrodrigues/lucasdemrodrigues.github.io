@@ -9,25 +9,28 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="artigos.css">
-<style>
-aside{width:min(1180px,90%);margin:24px auto 0;border:1px solid var(--line);border-radius:16px;padding:16px 22px}
-summary,button{cursor:pointer}summary{font-weight:600}
-form{display:grid;gap:14px;margin-top:16px;max-width:760px}
-input,textarea,button{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:8px;padding:10px 14px}
-[hidden]{display:none}input,textarea{width:100%;display:block;resize:vertical}
-button:hover,button[type=submit]{background:var(--ink);color:var(--bg,#050505)}
-.light{--bg:#fff;color-scheme:light}body:not(.light){color-scheme:dark}
-aside a{text-decoration:underline}aside p,output{font-size:15px}
-main{padding-top:36px} .grid:has(article:only-child){max-width:680px}
-</style></head>
+  <meta name="theme-color" content="#050505">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../components.css">
+  <link rel="stylesheet" href="../cursor.css">
+  <link rel="stylesheet" href="artigos.css?v=3">
+</head>
 <body>
-  <header><a href="../" class="logo">LR. <span>Lucas Rodrigues</span></a>
-    <a href="../" id="back">← Portfólio</a></header>
-  <aside>
-  <details id="editor">
-    <summary>Prévia · Editar texto e preparar publicação</summary>
-    <p>O exemplo é ilustrativo. As alterações ficam nesta aba até você recarregar ou fechar a página. Guarde seu texto antes de sair.</p>
+<div class="cursor-glow" aria-hidden="true"></div>
+<header class="topbar"><a class="brand" href="../#inicio"><span class="brand-mark">LR<span>.</span></span><span class="brand-name">Lucas Rodrigues</span></a><button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button><nav id="main-nav"><a href="../#sobre">Sobre</a><a href="../#trajetoria">Trajetória</a><a href="../#projetos">Projetos</a><a href="../#certificacoes">Certificações</a><a id="articles-nav" class="is-active" aria-current="page" href="previa.html">Artigos</a><a href="../#contato">Contato</a><a class="workspace-nav-link" href="https://lucas-workspace.lucasdemrodrigues.workers.dev"><span class="workspace-nav-lock" aria-hidden="true">🔒</span><span>Workspace</span></a></nav></header>
+<div class="section journal">
+  <div class="journal-tools">
+    <a id="back" href="../">← Portfólio</a>
+    <button class="edit-trigger" onclick="document.getElementById('editor').showModal()">Prévia · Editar texto ✎</button>
+  </div>
+  <main id="articles"></main>
+  <noscript>Ative o JavaScript para ler os artigos.</noscript>
+</div>
+<footer><span>© <span id="year"></span> Lucas Rodrigues</span><span>São Paulo, Brasil</span></footer>
+<dialog id="editor" aria-labelledby="editor-title">
+  <div class="dialog-title"><h2 id="editor-title">Prévia do artigo</h2><button aria-label="Fechar" onclick="this.closest('dialog').close()">×</button></div>
+  <p>O exemplo é ilustrativo. As alterações ficam nesta aba até você recarregar ou fechar a página. Guarde seu texto antes de sair.</p>
     <form id="draft" onsubmit="return false">
       <label>Título<input required id="titulo"></label>
       <label>Categoria<input required id="categoria"></label>
@@ -40,12 +43,12 @@ main{padding-top:36px} .grid:has(article:only-child){max-width:680px}
       <textarea hidden readonly id="snippet" aria-label="Código para copiar" rows="5"></textarea>
       <p>Para publicar, <a target="_blank" rel="noopener" href="https://github.com/lucasdemrodrigues/lucasdemrodrigues.github.io/edit/main/artigos/publicados.js">abra publicados.js no GitHub ↗</a>, cole o trecho no fim do arquivo e confirme em <b>Commit changes</b>. A capa de exemplo fica apenas na prévia.</p>
     </form>
-  </details>
-</aside>
-<main id="articles"></main>
-  <noscript>Ative o JavaScript para ler os artigos.</noscript>
-  <script src="publicados.js"></script>
-  <script src="artigos.js?v=2"></script>
-  <script src="previa.js"></script>
+</dialog>
+<script src="../cursor.js"></script>
+<script src="../core.js"></script>
+<script src="../i18n.js?v=3"></script>
+<script src="publicados.js"></script>
+<script src="artigos.js?v=3"></script>
+<script src="previa.js?v=3"></script>
 </body>
 </html>
