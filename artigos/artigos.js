@@ -110,9 +110,9 @@
         const permalink = address(post);
         if(location.pathname !== new URL(permalink).pathname) history.replaceState(null,'',permalink);
         const [role,visit,copy,done,share] = {
-          pt:['Marketing · CRM · Inteligência Comercial · BI','Conheça meu portfólio','Copiar link','Link copiado','Compartilhar no LinkedIn'],
-          en:['Marketing · CRM · Commercial Intelligence · BI','View my portfolio','Copy link','Link copied','Share on LinkedIn'],
-          es:['Marketing · CRM · Inteligencia Comercial · BI','Ver mi portafolio','Copiar enlace','Enlace copiado','Compartir en LinkedIn']
+          pt:['Marketing · CRM · Inteligência Comercial · BI','Portfólio','Copiar link','Link copiado','Compartilhar no LinkedIn'],
+          en:['Marketing · CRM · Commercial Intelligence · BI','Portfolio','Copy link','Link copied','Share on LinkedIn'],
+          es:['Marketing · CRM · Inteligencia Comercial · BI','Portafolio','Copiar enlace','Enlace copiado','Compartir en LinkedIn']
         }[lang];
         const end=append(box,'div');
         end.className='article-end';
