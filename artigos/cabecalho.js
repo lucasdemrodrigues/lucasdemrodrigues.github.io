@@ -9,7 +9,7 @@
   };
   function get(key) { try { return localStorage.getItem(key); } catch { return null; } }
   function save(key,value) { try { localStorage.setItem(key,value); } catch {} }
-  let lang = get('portfolio-language');
+  let lang = root.dataset.language || get('portfolio-language');
   if (!Object.hasOwn(labels,lang)) lang = 'pt';
   let light = get('portfolio-theme') === 'light';
   function theme() {

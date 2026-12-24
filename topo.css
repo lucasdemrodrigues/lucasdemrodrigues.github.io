@@ -1,0 +1,4 @@
+.return-top:not([hidden]){position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));right:clamp(14px,3vw,42px);z-index:18;display:grid;place-items:center;width:46px;height:46px;padding:0;border-radius:50%;border:1px solid #ffffff40;background:#121212e8;backdrop-filter:blur(10px);color:#eee;box-shadow:0 4px 18px #0002;cursor:pointer}
+.light-mode .return-top:not([hidden]){background:#fffffff2;color:#222;border-color:#0003}
+body .return-top:not([hidden]):is(:hover,:focus-visible){color:#111;background:#60eb42;border-color:#38bd18}
+.return-top[hidden]{display:none!important}
