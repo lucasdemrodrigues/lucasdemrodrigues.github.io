@@ -202,3 +202,17 @@ body.light-mode .tools-note{color:#666}
   .email-card .contact-card-copy{max-width:none}
   .email-card .copy-email{right:16px;bottom:12px;top:auto;transform:none}
 }
+
+@media (max-width: 620px) {
+  .topbar .language-switch button { min-width: 34px; min-height: 40px; }
+  .contact-card:not(.email-card) .contact-card-value {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+}
+@media (max-width: 400px) {
+  .contact-card[href*="taggo.one/"] { gap: 10px; padding-inline: 14px; }
+  .contact-card[href*="taggo.one/"] .contact-card-value { font-size: clamp(12px, 3.85vw, 15px); }
+  .contact-card[href*="taggo.one/"] .contact-card-arrow { display: none; }
+}
