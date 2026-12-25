@@ -1,8 +1,23 @@
 // Google Analytics 4 — configuração e instrumentação do portfólio.
 const GA_MEASUREMENT_ID = 'G-6TRWK5XYBQ';
 
+const analyticsPreference = 'lr-analytics-opt-out';
+function ignoreVisits() {
+  try { return localStorage.getItem(analyticsPreference) === '1'; }
+  catch { return false; }
+}
+function syncPreference() {
+  if (ignoreVisits() && !window['ga-disable-' + GA_MEASUREMENT_ID]) {
+    window['ga-disable-' + GA_MEASUREMENT_ID] = true;
+    window.trackEvent = () => {};
+  }
+}
+window.addEventListener('storage', syncPreference);
+window.addEventListener('pageshow', syncPreference);
+syncPreference();
+if (!window['ga-disable-' + GA_MEASUREMENT_ID]) {
 window.dataLayer = window.dataLayer || [];
-function gtag(){ dataLayer.push(arguments); }
+window.gtag = function(){ window.dataLayer.push(arguments); };
 
 gtag('js', new Date());
 gtag('config', GA_MEASUREMENT_ID);
@@ -225,3 +240,5 @@ document.addEventListener('portfolio:easter-egg', event => {
   if (!name) return;
   window.trackEvent('easter_egg_trigger', { easter_egg_name: name });
 });
+
+}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Meus acessos — Lucas Rodrigues</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#090909;--ink:#f6f6f6;--muted:#bdbdbd;--green:#39ff14;--line:#8885;--card:#121212}
+.light{color-scheme:light;--bg:#f6f4ef;--ink:#171717;--muted:#545454;--green:#146b21;--card:#fff}
+body{background:radial-gradient(ellipse at 78% 0%,#61d73a20,transparent 45%),var(--bg);color:var(--ink);margin:0;min-height:100vh;font:16px/1.55 system-ui,sans-serif}
+main{max-width:660px;margin:auto;padding:0 20px 44px}
+header,section,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{padding:22px 0;border-bottom:1px solid var(--line);margin-bottom:clamp(38px,9vh,90px)}
+header b{font-size:24px;letter-spacing:-2px}
+span,small{color:var(--green)}
+small{font:600 12px monospace;letter-spacing:1.2px}
+h1{font-size:clamp(34px,7vw,52px);line-height:1.06;letter-spacing:-.05em;margin:14px 0 22px}
+p{color:var(--muted)}
+section{margin:28px 0 14px;border:1px solid var(--line);padding:22px;background:var(--card);border-radius:18px}
+button{flex:none;width:58px;height:44px;position:relative;background:none;border:0;cursor:pointer}
+button:before,button:after{content:"";position:absolute;border-radius:32px;left:0;top:6px;background:#777;width:58px;height:32px}
+button:after{background:white;left:4px;top:10px;height:24px;width:24px}
+button[aria-checked=true]:before{background:var(--green)}
+button[aria-checked=true]:after{left:30px;background:var(--bg)}
+a{color:inherit;font-size:14px;font-weight:650;text-decoration:none}
+a:hover{text-decoration:underline}
+footer{border-top:1px solid var(--line);padding-top:20px;margin-top:36px;font-size:14px;color:var(--muted)}
+#status{font-size:15px}strong{font-size:17px}
+</style>
+</head>
+<body><main>
+<header><b>LR<span>.</span></b><a href="https://lucas-workspace.lucasdemrodrigues.workers.dev/">← Workspace</a></header>
+<small>PORTFÓLIO · GOOGLE ANALYTICS</small>
+<h1>Meus acessos</h1>
+<p>Você pode usar todos os links normalmente. Esta escolha vale para o portfólio, as certificações e os artigos neste perfil do navegador, em qualquer rede.</p>
+<section><strong id="label">Ignorar meus acessos no GA4</strong><button id="toggle" type="button" role="switch" aria-checked="false" aria-labelledby="label" aria-describedby="status" disabled></button></section>
+<p id="status" role="status">Ative o JavaScript para consultar a preferência.</p>
+<p>Repita a escolha no celular e nos outros navegadores que usar. Se limpar os dados deste site, você precisará configurar de novo. A mudança não apaga visitas anteriores.</p>
+<footer><a href="./">Portfólio ↗</a>Lucas Rodrigues</footer>
+</main>
+<script>
+const key='lr-analytics-opt-out';
+const toggle=document.getElementById('toggle'),info=document.getElementById('status');
+function unavailable(){
+  toggle.disabled=true;
+  info.textContent='Não foi possível confirmar a preferência. Confira se o navegador permite salvar dados deste site.';
+}
+function show(){
+  try {
+    const ignored=localStorage.getItem(key)==='1';
+    document.documentElement.classList.toggle('light',localStorage.getItem('portfolio-theme')==='light');
+    toggle.setAttribute('aria-checked',String(ignored));
+    toggle.disabled=false;
+    info.textContent=ignored?'Ativado. Este navegador não enviará novos acessos ao GA4.':'Desativado. As próximas páginas abertas poderão registrar seus acessos no GA4.';
+  } catch {unavailable()}
+}
+toggle.onclick=()=>{
+  try{
+    const ignore=toggle.getAttribute('aria-checked')!=='true';
+    if(ignore) localStorage.setItem(key,'1'); else localStorage.removeItem(key);
+    if((localStorage.getItem(key)==='1')!==ignore) throw Error();
+    show();
+  }catch{unavailable()}
+};
+window.addEventListener('storage',show);
+window.addEventListener('pageshow',show);
+show();
+</script></body></html>

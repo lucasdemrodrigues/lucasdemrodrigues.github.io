@@ -190,6 +190,10 @@ O Workspace dispõe ainda de **integração por voz com Amazon Alexa**, utilizan
 
 O portfólio utiliza Google Analytics 4 para acompanhar aquisição (origem dos acessos), engajamento e sinais de intenção profissional. O arquivo `analytics.js` configura a tag e oferece a função de envio de eventos. O leitor em `artigos/artigos.js` usa essa função para medir as interações com o autor e o compartilhamento. A medição otimizada também registra ações como rolagens e cliques de saída.
 
+### Preferência de medição por navegador
+
+Em [Meus acessos](https://lucasdemrodrigues.github.io/preferencias.html), o visitante pode ativar **Ignorar meus acessos no GA4**. A preferência fica no armazenamento local do perfil. Enquanto estiver ativa, as páginas públicas não carregam a tag do Google Analytics. A tela de preferências não usa Analytics. Limpar os dados do site remove a escolha. A opção não depende de IP, não altera o acesso ao portfólio e não remove dados históricos.
+
 ### Leitura e compartilhamento de artigos
 
 Em **Páginas e telas**, o filtro de caminho `/artigos/p/` permite comparar visualizações, usuários e tempo médio de engajamento das páginas de leitura. Em **Explorar**, combine o caminho da página e o nome do evento com a contagem de eventos e o total de usuários. Os quatro eventos abaixo enviam as dimensões personalizadas **Artigo** (`article_slug`) e **Idioma do artigo** (`article_language`). A primeira agrupa as traduções pelo mesmo identificador e a segunda distingue o idioma do texto exibido.
