@@ -80,6 +80,8 @@
     featured.forEach((certificate, index) => {
       const article = document.createElement('article');
       article.className = 'featured-cert-card reveal visible spotlight-card';
+      // A categoria do GA4 deve permanecer igual à do catálogo em todos os idiomas.
+      article.dataset.certificateArea = certificate.area || '';
 
       const button = document.createElement('button');
       button.className = 'featured-cert-visual';

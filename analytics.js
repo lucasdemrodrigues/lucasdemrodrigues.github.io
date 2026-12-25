@@ -139,7 +139,7 @@ const certificateContextFromHome = button => {
   const allCards = [...document.querySelectorAll('#certificacoes .featured-cert-card')];
   return {
     certificate_name: button.dataset.certTitle || card.querySelector('h3')?.textContent.trim() || 'unknown',
-    certificate_area: card.querySelector('.featured-cert-meta span:first-child')?.textContent.trim() || 'uncategorized',
+    certificate_area: card.dataset.certificateArea || 'uncategorized',
     certificate_issuer: card.querySelector('.featured-cert-body > p')?.textContent.trim() || 'unknown',
     certificate_featured: 'true',
     certificate_location: 'home_featured',
