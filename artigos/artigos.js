@@ -41,10 +41,6 @@
     render(currentPosts, currentSlug);
   }
   document.addEventListener('portfolio:languagechange', refresh);
-  if (!posts.length) {
-    location.replace('../');
-    return;
-  }
   refresh();
 
   function render(posts, slug) {
@@ -79,6 +75,13 @@
     }
     const container = append(main, 'div');
     container.className = slug ? 'reader' : 'feed';
+    if (!slug && !selected.length) {
+      append(container, 'p', {
+        pt: 'Ainda não há artigos publicados.',
+        en: 'No articles have been published yet.',
+        es: 'Todavía no hay artículos publicados.'
+      }[lang]);
+    }
     for (const post of selected) {
       const article = append(container, 'article');
       article.lang = post.idioma || 'pt-BR';
