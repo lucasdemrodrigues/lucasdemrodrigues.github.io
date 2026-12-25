@@ -188,11 +188,11 @@ O Workspace dispõe ainda de **integração por voz com Amazon Alexa**, utilizan
 <a id="mensuracao-com-ga4"></a>
 ## 📊 Mensuração com GA4
 
-O portfólio utiliza Google Analytics 4 para acompanhar aquisição (origem dos acessos), engajamento e sinais de intenção profissional. A instrumentação personalizada fica centralizada em `analytics.js` e complementa os eventos automáticos fornecidos pela medição otimizada do GA4.
+O portfólio utiliza Google Analytics 4 para acompanhar aquisição (origem dos acessos), engajamento e sinais de intenção profissional. O arquivo `analytics.js` configura a tag e oferece a função de envio de eventos. O leitor em `artigos/artigos.js` usa essa função para medir as interações com o autor e o compartilhamento. A medição otimizada também registra ações como rolagens e cliques de saída.
 
 ### Leitura e compartilhamento de artigos
 
-Em **Páginas e telas**, o filtro de caminho `/artigos/p/` permite comparar visualizações, usuários e tempo médio de engajamento das páginas de leitura. Em **Explorar**, combine o caminho da página e o nome do evento com a contagem de eventos e o total de usuários. Os eventos abaixo também enviam `article_slug` e `article_language` para análise por artigo e idioma.
+Em **Páginas e telas**, o filtro de caminho `/artigos/p/` permite comparar visualizações, usuários e tempo médio de engajamento das páginas de leitura. Em **Explorar**, combine o caminho da página e o nome do evento com a contagem de eventos e o total de usuários. Os quatro eventos abaixo enviam as dimensões personalizadas **Artigo** (`article_slug`) e **Idioma do artigo** (`article_language`). A primeira agrupa as traduções pelo mesmo identificador e a segunda distingue o idioma do texto exibido.
 
 | Evento | Ação registrada |
 | --- | --- |
@@ -203,7 +203,7 @@ Em **Páginas e telas**, o filtro de caminho `/artigos/p/` permite comparar visu
 
 O clique de compartilhamento mede intenção. A publicação efetiva ocorre no LinkedIn e não é confirmada pelo site.
 
-### Eventos personalizados
+### Outros eventos personalizados
 
 - `section_view` — visualização qualificada das seções do site, com `section_name`, incluindo a nova seção de certificações da home;
 - `project_click` — clique em projeto, com `project_name`, `project_category` e `project_position`;
@@ -213,15 +213,23 @@ O clique de compartilhamento mede intenção. A publicação efetiva ocorre no L
 - `linkedin_click` — clique no LinkedIn na área de contato;
 - `email_copy` — cópia concluída do endereço de e-mail;
 - `contact_intent` — consolida sinais de intenção de contato, com `contact_method` (`linkedin` ou `email`);
-- `language_change` — mudança ativa de idioma, com `selected_language` (`pt`, `en` ou `es`);
-- `theme_change` — mudança ativa de tema, com `theme` (`light` ou `dark`);
+- `language_change` — seleção de idioma na home, com `selected_language` (`pt`, `en` ou `es`);
+- `theme_change` — mudança de tema na home, com `theme` (`light` ou `dark`);
 - `easter_egg_trigger` — acionamento dos Easter eggs, com `easter_egg_name` (`matrix` ou `portfolio_sql`).
 
-Para facilitar a análise nos relatórios e explorações do GA4, os principais parâmetros dos eventos podem ser registrados como dimensões personalizadas. Os eventos `project_click` e `contact_intent` permanecem como Eventos principais, representando, respectivamente, interesse nos projetos e intenção de contato profissional. As interações com certificados são tratadas como sinais intermediários de interesse e não como conversões.
+### Como interpretar os resultados
 
-**Funil principal:** Visita → Projetos / Certificações → Clique em projeto ou visualização de certificado → Intenção de contato.
+Os dois eventos principais usados para avaliar o portfólio são `project_click` (interesse em um projeto) e `contact_intent` (intenção de contato). Na seção Contato, um clique no LinkedIn ou uma cópia de e-mail bem-sucedida gera o evento específico e também `contact_intent`. Para contar intenções, use apenas `contact_intent` e separe os canais por `contact_method`. O clique no perfil pelo artigo é medido separadamente. Nenhuma dessas ações confirma o envio de uma mensagem.
 
-**Funil de certificações:** Seção de certificações na home → Catálogo completo → `certificate_view` → `certificate_original_click`.
+A retenção dos dados de eventos e de usuários está configurada para 14 meses. Esse prazo permite comparar períodos nas explorações detalhadas. Os relatórios agregados padrão seguem regras próprias.
+
+### Percursos sugeridos para análise
+
+- **Projetos** — visita → seção Projetos → `project_click` → `contact_intent`.
+- **Certificações** — destaque na home → `certifications_page_click` → `certificate_view` → `certificate_original_click`.
+- **Artigos** — visualização de uma página em `/artigos/p/` → `article_portfolio_click` → `project_click` ou `contact_intent`. O acesso direto ao perfil pelo artigo pode ser analisado por `article_linkedin_profile_click`.
+
+Esses percursos são hipóteses para explorar no GA4. Para medir quantos visitantes avançam entre etapas, analise a sequência por usuário em vez de dividir contagens brutas de eventos.
 
 A origem dos acessos por canais controlados pode ser identificada por parâmetros UTM, incluindo LinkedIn, currículo, plataformas de candidatura, assinatura de e-mail e Taggo.
 
