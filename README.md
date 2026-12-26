@@ -227,15 +227,26 @@ Os dois eventos principais usados para avaliar o portfólio são `project_click`
 
 A retenção dos dados de eventos e de usuários está configurada para 14 meses. Esse prazo permite comparar períodos nas explorações detalhadas. Os relatórios agregados padrão seguem regras próprias.
 
-### Percursos sugeridos para análise
+### Funis de navegação no GA4
 
-- **Projetos** — visita → seção Projetos → `project_click` → `contact_intent`.
-- **Certificações** — destaque na home → `certifications_page_click` → `certificate_view` → `certificate_original_click`.
-- **Artigos** — visualização de uma página em `/artigos/p/` → `article_portfolio_click` → `project_click` ou `contact_intent`. O acesso direto ao perfil pelo artigo pode ser analisado por `article_linkedin_profile_click`.
+A exploração **Portfólio | Funis de navegação** acompanha quatro percursos. Cada guia mostra quantos usuários avançam pelas etapas na ordem indicada. Outras interações podem ocorrer entre elas.
 
-Esses percursos são hipóteses para explorar no GA4. Para medir quantos visitantes avançam entre etapas, analise a sequência por usuário em vez de dividir contagens brutas de eventos.
+| Funil | Pergunta de análise | Etapas |
+|---|---|---|
+| Recrutamento | Quantos visitantes demonstram intenção de contato depois de ver a seção Projetos? | Página inicial → visualização da seção Projetos (`section_view`) → intenção de contato (`contact_intent`) |
+| Certificações | Quantos visitantes chegam ao documento original a partir do catálogo? | Visualização do catálogo → abertura de um certificado (`certificate_view`) → clique no original (`certificate_original_click`) |
+| Artigos | Quantos visitantes usam uma opção de compartilhamento depois de escolher um texto na lista? | Lista de artigos → página de um artigo → clique em compartilhar no LinkedIn (`article_linkedin_share_click`) ou cópia do link (`article_link_copy`) |
+| Entrada por artigo | Quantos visitantes começam a visita em um artigo e seguem até uma ação de contato? | Início da sessão em `/artigos/p/*.html` (`session_start`) → clique em Portfólio na apresentação do autor (`article_portfolio_click`) → intenção de contato (`contact_intent`) |
 
-A origem dos acessos por canais controlados pode ser identificada por parâmetros UTM, incluindo LinkedIn, currículo, plataformas de candidatura, assinatura de e-mail e Taggo.
+**Como interpretar os resultados**
+
+- Para medir o avanço entre duas etapas, divida o número de usuários que chegaram à etapa seguinte pelo número de usuários da etapa anterior. Para avaliar o percurso completo, compare a última etapa com a primeira. Um usuário pode realizar várias ações ou avançar em outra sessão dentro do período analisado.
+- O nome **Recrutamento** indica o objetivo da análise. O funil não identifica a profissão do visitante nem exige um clique em um projeto. A intenção de contato indica um clique no LinkedIn ou a cópia do e-mail na seção Contato.
+- Abrir um artigo não comprova a leitura completa. Clicar em compartilhar ou copiar o link também não confirma uma publicação.
+
+**Origem das visitas**
+
+Quem abre um artigo por um link do LinkedIn pode iniciar o funil **Entrada por artigo** sem passar pela lista. Esse funil aceita qualquer origem e inclui as versões em português, inglês e espanhol. Para comparar divulgações no LinkedIn, currículo, plataformas de candidatura, assinatura de e-mail ou Taggo, use os parâmetros UTM dos links e analise a origem, a mídia e a campanha da sessão.
 
 ---
 
